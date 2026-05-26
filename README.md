@@ -22,6 +22,12 @@ save them time.
 
 The longer release note is in [docs/FAILED_THESIS.md](docs/FAILED_THESIS.md).
 
+## Related links
+
+- JS Labs: <https://labs.jamessawyer.co.uk/>
+- James Sawyer: <https://www.jamessawyer.co.uk/>
+- CVE PoC Search: <https://labs.jamessawyer.co.uk/cves/>
+
 ## Project status
 
 Status: archived experiment, released as-is for research and reuse.
@@ -197,6 +203,13 @@ feature set.
 
 Nothing in this repository is financial advice. The trading logic exists to test
 an experiment end to end. Assume it can lose money.
+
+## Support
+
+If this repository was useful and you want to support further experiments,
+Bitcoin donations are welcome:
+
+- BTC: `36Hs6atY4XDwS8AK6qcSLtyVLCqX85fm1w`
 
 ## Additional docs
 
