@@ -1,0 +1,333 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": false,
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "gridPos": { "h": 3, "w": 3, "x": 0, "y": 0 },
+      "id": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "text": { "titleSize": 11, "valueSize": 22 },
+        "textMode": "value_and_name"
+      },
+      "targets": [{ "expr": "bitcoin_mapper_cycle_nodes", "refId": "A" }],
+      "title": "Known Nodes",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "fixedColor": "green", "mode": "fixed" }
+        }
+      },
+      "gridPos": { "h": 3, "w": 3, "x": 3, "y": 0 },
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "text": { "titleSize": 11, "valueSize": 22 },
+        "textMode": "value_and_name"
+      },
+      "targets": [{ "expr": "bitcoin_mapper_cycle_reachable_nodes", "refId": "A" }],
+      "title": "Reachable",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        }
+      },
+      "gridPos": { "h": 3, "w": 3, "x": 6, "y": 0 },
+      "id": 3,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "text": { "titleSize": 11, "valueSize": 22 },
+        "textMode": "value_and_name"
+      },
+      "targets": [{ "expr": "bitcoin_mapper_cycle_avg_latency_ms", "refId": "A" }],
+      "title": "Avg Latency",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 120 },
+              { "color": "red", "value": 600 }
+            ]
+          }
+        }
+      },
+      "gridPos": { "h": 3, "w": 3, "x": 9, "y": 0 },
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "text": { "titleSize": 11, "valueSize": 22 },
+        "textMode": "value_and_name"
+      },
+      "targets": [{ "expr": "time() - bitcoin_mapper_last_snapshot_timestamp", "refId": "A" }],
+      "title": "Last Snapshot",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decbytes"
+        }
+      },
+      "gridPos": { "h": 3, "w": 3, "x": 12, "y": 0 },
+      "id": 6,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "text": { "titleSize": 11, "valueSize": 22 },
+        "textMode": "value_and_name"
+      },
+      "targets": [{ "expr": "bitcoin_mapper_cycle_bytes_sent", "refId": "A" }],
+      "title": "Bytes Sent",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decbytes"
+        }
+      },
+      "gridPos": { "h": 3, "w": 3, "x": 15, "y": 0 },
+      "id": 7,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "text": { "titleSize": 11, "valueSize": 22 },
+        "textMode": "value_and_name"
+      },
+      "targets": [{ "expr": "bitcoin_mapper_cycle_bytes_recv", "refId": "A" }],
+      "title": "Bytes Recv",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "gridPos": { "h": 3, "w": 3, "x": 18, "y": 0 },
+      "id": 10,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "text": { "titleSize": 11, "valueSize": 22 },
+        "textMode": "value_and_name"
+      },
+      "targets": [{ "expr": "bitcoin_mapper_rpc_enabled", "refId": "A" }],
+      "title": "RPC Active",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "fixedColor": "blue", "mode": "fixed" }
+        }
+      },
+      "gridPos": { "h": 3, "w": 3, "x": 21, "y": 0 },
+      "id": 11,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "text": { "titleSize": 11, "valueSize": 22 },
+        "textMode": "value_and_name"
+      },
+      "targets": [{ "expr": "bitcoin_mapper_traffic_peers", "refId": "A" }],
+      "title": "Traffic Peers",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": true
+          },
+          "unit": "decbytes"
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Raw Bandwidth" },
+            "properties": [
+              { "id": "custom.lineWidth", "value": 1 },
+              { "id": "custom.fillOpacity", "value": 5 },
+              { "id": "color", "value": { "fixedColor": "#f4a300", "mode": "fixed" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "MA-5 cycles" },
+            "properties": [
+              { "id": "custom.lineWidth", "value": 2 },
+              { "id": "color", "value": { "fixedColor": "#56d38a", "mode": "fixed" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "MA-10 cycles" },
+            "properties": [
+              { "id": "custom.lineWidth", "value": 2 },
+              { "id": "color", "value": { "fixedColor": "#38bdf8", "mode": "fixed" } }
+            ]
+          }
+        ]
+      },
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 3 },
+      "id": 12,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        {
+          "expr": "bitcoin_mapper_cycle_bytes_sent + bitcoin_mapper_cycle_bytes_recv",
+          "legendFormat": "Raw Bandwidth",
+          "refId": "A"
+        },
+        {
+          "expr": "avg_over_time((bitcoin_mapper_cycle_bytes_sent + bitcoin_mapper_cycle_bytes_recv)[50m:10m])",
+          "legendFormat": "MA-5 cycles",
+          "refId": "B"
+        },
+        {
+          "expr": "avg_over_time((bitcoin_mapper_cycle_bytes_sent + bitcoin_mapper_cycle_bytes_recv)[100m:10m])",
+          "legendFormat": "MA-10 cycles",
+          "refId": "C"
+        }
+      ],
+      "title": "Global Bandwidth per Cycle",
+      "type": "timeseries"
+    },
+    {
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 13 },
+      "id": 5,
+      "options": {
+        "legend": { "displayMode": "hidden", "placement": "bottom" },
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0,
+        "barWidth": 0.7,
+        "groupWidth": 0.7
+      },
+      "targets": [
+        {
+          "expr": "topk(10, bitcoin_mapper_country_nodes)",
+          "legendFormat": "{{country}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Nodes by Country",
+      "type": "barchart"
+    },
+    {
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 13 },
+      "id": 8,
+      "options": {
+        "legend": { "displayMode": "hidden", "placement": "bottom" },
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0,
+        "barWidth": 0.7,
+        "groupWidth": 0.7
+      },
+      "fieldConfig": {
+        "defaults": { "unit": "decbytes" }
+      },
+      "targets": [
+        {
+          "expr": "topk(10, bitcoin_mapper_country_bytes_recv + bitcoin_mapper_country_bytes_sent)",
+          "legendFormat": "{{country}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Traffic by Country",
+      "type": "barchart"
+    },
+    {
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 13 },
+      "id": 9,
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [{ "desc": true, "displayName": "Value" }]
+      },
+      "fieldConfig": {
+        "defaults": { "unit": "decbytes" }
+      },
+      "targets": [
+        {
+          "expr": "topk(20, bitcoin_mapper_peer_bytes_recv + bitcoin_mapper_peer_bytes_sent)",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Top Peers by Traffic",
+      "transformations": [
+        { "id": "labelsToFields", "options": { "mode": "columns" } }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 40,
+  "style": "dark",
+  "tags": ["bitcoin", "network"],
+  "templating": { "list": [] },
+  "time": { "from": "now-6h", "to": "now" },
+  "title": "Bitcoin Network Mapper",
+  "uid": "bitcoin-network-mapper",
+  "version": 5
+}

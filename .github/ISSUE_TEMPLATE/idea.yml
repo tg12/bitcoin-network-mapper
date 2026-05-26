@@ -1,0 +1,24 @@
+name: Research idea
+description: Suggest a better signal, metric, or experiment path
+labels:
+  - idea
+body:
+  - type: textarea
+    id: thesis
+    attributes:
+      label: Idea
+      description: What should be tested instead?
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why it might work
+      description: Explain the mechanism, not just the outcome you hope for
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Required data
+      description: What existing telemetry is enough, and what is missing?

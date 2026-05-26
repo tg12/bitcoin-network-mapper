@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible problem in the code or docs
+labels:
+  - bug
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What broke and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction
+      description: Exact steps, commands, config, and environment details
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Evidence
+      description: Logs, stack traces, screenshots, or failing test output

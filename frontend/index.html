@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Bitcoin network intelligence dashboard — live node map, bandwidth anomaly signal, and BTC-GBP trading." />
+    <meta name="theme-color" content="#0b1017" />
+    <title>Bitcoin Network Mapper</title>
+    <link rel="stylesheet" href="/static/app.css?v=__APP_CSS_V__" />
+  </head>
+  <body>
+    <div class="layout">
+
+      <!-- ── Left Sidebar ─────────────────────────────────────── -->
+      <aside class="sidebar">
+        <div class="sb-brand">
+          <span class="sb-brand-icon">&#8383;</span>
+          <div>
+            <div class="sb-brand-name">BTC Mapper</div>
+            <div class="sb-brand-sub">Network Intelligence</div>
+          </div>
+        </div>
+
+        <nav class="sb-nav">
+          <a class="sb-navlink active" href="#section-overview">Overview</a>
+          <a class="sb-navlink" href="#section-node">Node RPC</a>
+          <a class="sb-navlink" href="#section-bw">Bandwidth</a>
+          <a class="sb-navlink" href="#section-evidence">Prediction</a>
+          <a class="sb-navlink" href="#section-trading">Trading</a>
+          <a class="sb-navlink" href="#section-nodes">Peer Inventory</a>
+        </nav>
+
+        <div class="sb-section">
+          <div class="sb-section-head">NETWORK</div>
+          <div id="sb-network">
+            <div class="sb-placeholder">Connecting…</div>
+          </div>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-section-head">SIGNAL</div>
+          <div id="sb-signal">
+            <div class="sb-placeholder">Accumulating data…</div>
+          </div>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-section-head">TRADING</div>
+          <div id="sb-trading">
+            <div class="sb-placeholder">Checking…</div>
+          </div>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-section-head">TOP COUNTRIES</div>
+          <div id="sb-countries"></div>
+        </div>
+      </aside>
+
+      <!-- ── Main Content ─────────────────────────────────────── -->
+      <div class="content-area">
+
+        <!-- Staleness banner: hidden when stack is healthy -->
+        <div id="stale-banner" class="stale-banner" hidden></div>
+        <div id="readiness-banner" class="readiness-banner" hidden></div>
+
+        <!-- Topbar -->
+        <header class="topbar">
+          <div id="condition-bar" class="condition-bar"></div>
+          <button id="collect-button" class="collect-btn" type="button" aria-label="Trigger data collection cycle">Collect Now</button>
+        </header>
+
+        <!-- Stats row -->
+        <div class="stats-strip" id="summary-grid"></div>
+
+        <main class="page-body">
+
+          <!-- Local Node + Recent Cycles -->
+          <div id="section-overview" class="twin-grid">
+            <section id="section-node" class="panel">
+              <div class="panel-head">
+                <h2>Bitcoin Node RPC</h2>
+                <span class="panel-sub">External or embedded node used for live bandwidth telemetry</span>
+              </div>
+              <div id="node-status-panel" class="node-panel"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Recent Cycles</h2>
+                <span class="panel-sub" id="cycle-count-label"></span>
+              </div>
+              <div id="snapshot-list" class="cycle-list"></div>
+            </section>
+          </div>
+
+          <!-- Bandwidth + Prediction -->
+          <section id="section-bw" class="panel">
+            <div class="panel-head">
+              <h2>Global Bandwidth</h2>
+              <span class="panel-sub">Bytes per cycle &middot; capital-flight anomaly proxy</span>
+              <div id="bw-trend-badge" class="trend-badge"></div>
+              <div id="signal-badge" class="signal-badge"></div>
+            </div>
+            <canvas id="bw-canvas" width="1600" height="200" aria-label="Global bandwidth chart"></canvas>
+            <div class="pred-divider">
+              <span class="pred-label">PRICE DIRECTION PROBABILITY</span>
+              <span id="pred-meta" class="pred-meta"></span>
+            </div>
+            <canvas id="pred-canvas" width="1600" height="72" aria-label="Price direction probability chart"></canvas>
+            <div class="bw-legend">
+              <span class="legend-swatch" style="background:var(--up)"></span>Bandwidth (green=up &middot; red=down)
+              &ensp;<span class="legend-swatch" style="background:#38bdf8"></span>MA-5
+              &ensp;<span class="legend-swatch" style="background:#38bdf8;opacity:.5"></span>MA-10
+              &ensp;<span class="legend-swatch" style="background:var(--up);opacity:.6"></span>P(up)&gt;50%
+              &ensp;<span class="legend-swatch" style="background:var(--down);opacity:.6"></span>P(up)&lt;50%
+            </div>
+          </section>
+
+          <!-- Event Study -->
+          <section id="section-evidence" class="panel">
+            <div class="panel-head">
+              <h2>Bandwidth Anomaly Event Study</h2>
+              <span class="panel-sub">Forward BTC returns conditioned on Z-score regime &amp; persistence</span>
+            </div>
+            <div class="filter-bar">
+              <span class="filter-label">Horizon</span>
+              <div id="horizon-tabs" role="tablist" aria-label="Horizon" style="display:flex;gap:4px">
+                <button class="htab active" data-h="1" role="tab" aria-selected="true">1 cycle</button>
+                <button class="htab" data-h="6" role="tab" aria-selected="false">6 cycles</button>
+                <button class="htab" data-h="12" role="tab" aria-selected="false">12 cycles</button>
+              </div>
+              <span class="filter-sep"></span>
+              <span class="filter-label">Min persist</span>
+              <div id="persist-tabs" role="tablist" aria-label="Min persistence" style="display:flex;gap:4px">
+                <button class="ptab active" data-p="1" role="tab" aria-selected="true">1+ bars</button>
+                <button class="ptab" data-p="2" role="tab" aria-selected="false">2+ bars</button>
+                <button class="ptab" data-p="3" role="tab" aria-selected="false">3+ bars</button>
+              </div>
+            </div>
+            <div id="event-study-body"></div>
+          </section>
+
+          <!-- Trading -->
+          <section id="section-trading" class="panel">
+            <div class="panel-head">
+              <h2>Trading</h2>
+              <span class="panel-sub">Coinbase BTC-GBP &middot; signal-driven &middot; fee-aware</span>
+              <span id="trade-mode-badge" class="signal-badge"></span>
+            </div>
+
+            <!-- Portfolio strip -->
+            <div id="portfolio-strip" class="trade-strip"></div>
+
+            <!-- Open position -->
+            <div id="open-position-wrap"></div>
+
+            <!-- Trade history -->
+            <div class="panel-head" style="margin-top:16px;padding-top:10px;border-top:1px solid var(--border)">
+              <h3 style="font-size:11px;font-weight:600;color:var(--muted-mid);margin:0;letter-spacing:0.06em">TRADE HISTORY</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Opened</th>
+                    <th>Closed</th>
+                    <th>Entry GBP</th>
+                    <th>Exit GBP</th>
+                    <th>Qty BTC</th>
+                    <th>Quote GBP</th>
+                    <th>Signal</th>
+                    <th>P&amp;L GBP</th>
+                    <th>P&amp;L %</th>
+                    <th>Reason</th>
+                    <th>Mode</th>
+                  </tr>
+                </thead>
+                <tbody id="trade-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Peer Table -->
+          <section id="section-nodes" class="panel">
+            <div class="panel-head">
+              <h2>Peer Inventory</h2>
+              <span class="panel-sub" id="node-count-label"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Address</th>
+                    <th>Status</th>
+                    <th>Latency</th>
+                    <th>Version</th>
+                    <th>Agent</th>
+                    <th>Country</th>
+                    <th>City</th>
+                    <th>ASN</th>
+                  </tr>
+                </thead>
+                <tbody id="node-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+        </main>
+      </div><!-- /content-area -->
+    </div><!-- /layout -->
+
+    <script src="/static/app.js?v=__APP_JS_V__"></script>
+
+    <!-- Mobile bottom navigation — visible only when sidebar is hidden (<960px) -->
+    <nav class="mobile-nav" aria-label="Main navigation">
+      <a class="mobile-nav-link" href="#section-overview">Overview</a>
+      <a class="mobile-nav-link" href="#section-bw">Signal</a>
+      <a class="mobile-nav-link" href="#section-trading">Trading</a>
+      <a class="mobile-nav-link" href="#section-nodes">Peers</a>
+    </nav>
+  </body>
+</html>

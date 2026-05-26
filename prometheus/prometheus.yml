@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 30s
+
+scrape_configs:
+  - job_name: bitcoin-network-mapper
+    static_configs:
+      - targets: ["mapper:8080"]
